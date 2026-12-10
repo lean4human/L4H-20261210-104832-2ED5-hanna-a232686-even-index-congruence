@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-104832-2ED5-hanna-a232686-even-index-congruence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be a formal power series satisfying\n$$\nA(0)=1,\\qquad A'(x)=\\bigl(A(xA'(x))\\bigr)^2.\n$$\nFor $m\\ge 0$, put $a(m)=m!\\,[x^m]A(x)$. Hanna conjectured that for every such $A$ and every integer $n\\ge 0$, the value $a(2n)$ is an integer and\n$$\na(2n)\\equiv 2^n\\pmod{2^{n+1}}.\n$$",
+          "title": "Hanna’s even-index congruence conjecture for OEIS A232686",
+          "value": "The conjecture would determine the exact exponent of $2$ dividing each coefficient at an even index. The asserted exponent is $n$ at index $2n$."
+        },
+        "zh": {
+          "statement": "设形式幂级数 $A(x)\\in\\mathbb{Q}[[x]]$ 满足\n$$\nA(0)=1,\\qquad A'(x)=\\bigl(A(xA'(x))\\bigr)^2.\n$$\n对 $m\\ge 0$，令 $a(m)=m!\\,[x^m]A(x)$。Hanna 猜想，对每个这样的 $A$ 和每个整数 $n\\ge 0$，$a(2n)$ 都是整数，且\n$$\na(2n)\\equiv 2^n\\pmod{2^{n+1}}.\n$$",
+          "title": "Hanna 关于 OEIS A232686 偶数下标项的同余猜想",
+          "value": "这条猜想确定了各偶数下标项中因子 $2$ 的确切指数。在下标 $2n$ 处，该指数恰为 $n$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A232686, COMMENTS (%C), fifth assertion under “CONJECTURES”: “a(2*n) == 2^n (mod 2^(n+1)) for n>=0.” NAME (%N) gives the defining equation. The first E.g.f. in EXAMPLE (%e) gives the constant term 1, and OFFSET (%O) starts at 0.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the even-index congruence. TrureTuring’s related theorem establishes all-index integrality and the two low-modulus zero-residue congruences for the same series.",
+        "revision": "35a4c6c7b03afbbd2f8cfd27ac28e5f68d08f356",
+        "sha256": "75a2a9318b5166ea1e4b056efcfacc62da2e9ef7328fa130b76cccdafa302b19"
+      },
+      "state": "preparing",
+      "target_digest": "c94daadf192a91c689f570588585c4607fa921036ff81349cac1aa54191fca19"
+    }
+  }
 }
