@@ -24,6 +24,30 @@
           "value": "这条猜想确定了各偶数下标项中因子 $2$ 的确切指数。在下标 $2n$ 处，该指数恰为 $n$。"
         }
       },
+      "review": {
+        "boundary_cases": "The n = 0 case uses 0! = 1 and A(0) = 1, giving residue one modulo two.",
+        "correspondence": {
+          "conclusion": "At every natural n the factorial-normalized coefficient at degree 2n is represented by an integer a, and 2^(n+1) divides a minus 2^n.",
+          "correspondence": "hannaA232686IsSeries encodes normalization and the formal equation. wishpool_target_prop quantifies over these series and natural n, then requires the coefficient equality and integer divisibility for one witness.",
+          "definitions": "The defining equation uses formal differentiation and substitution over Q[[x]]. The integer coefficient at degree 2n represents (2n)! times the ordinary rational coefficient.",
+          "hypotheses": "A is a rational formal power series with constant coefficient one satisfying the displayed equation. The inner series has zero constant coefficient by the factor X.",
+          "reviewer": "site-review-buNVy0fc54amaXUwaY9jKtSCyp0v5mesXL5BH7FCHT8",
+          "scope": "The target is the fifth assertion of Paul D. Hanna's OEIS A232686 entry. The earlier zero-residue assertions are separately recorded and the third is the k = 3 case of the fourth.",
+          "source_statement": "OEIS A232686 COMMENTS assertion 5 reads “a(2*n) == 2^n (mod 2^(n+1)) for n>=0.” The NAME, OFFSET and first EXAMPLE fix the generating series and index convention."
+        },
+        "dependencies": "The frozen Target imports Mathlib modules for formal derivatives, substitution and factorial. The cited TrureTuring result is contextual evidence for earlier congruences.",
+        "domains": "A ranges over rational formal series, the index n ranges over the naturals, and the residue statement is integer divisibility.",
+        "evidence": {
+          "audit_sha256": "b775562feaca18c59891688b3fe016ac4b9e72d5a598e5d598de96fa1aeafb55",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2de3c56eb95cf054afaa83a5689e0d31ad5b37d2b9fc1cadd55b5a90968016ad"
+        },
+        "nonvacuity": "Once A(0) is one, the degree-r right side depends on coefficients only through degree r. Dividing that coefficient by r + 1 gives the next coefficient over Q and produces a normalized formal solution.",
+        "preparer": "site-publication-35a4c6c7b03afbbd2f8cfd27ac28e5f68d08f356",
+        "reviewer": "site-review-buNVy0fc54amaXUwaY9jKtSCyp0v5mesXL5BH7FCHT8",
+        "source_sha256": "75a2a9318b5166ea1e4b056efcfacc62da2e9ef7328fa130b76cccdafa302b19",
+        "target_digest": "c94daadf192a91c689f570588585c4607fa921036ff81349cac1aa54191fca19"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "35a4c6c7b03afbbd2f8cfd27ac28e5f68d08f356",
         "sha256": "75a2a9318b5166ea1e4b056efcfacc62da2e9ef7328fa130b76cccdafa302b19"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c94daadf192a91c689f570588585c4607fa921036ff81349cac1aa54191fca19"
     }
   }

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be a formal power series satisfying\n$$\nA(0)=1,",
+      "id": "normalized-rational-series",
+      "lean_fragment": "def hannaA232686IsSeries (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A'(x)=\\bigl(A(xA'(x))\\bigr)^2.",
+      "id": "formal-derivative-and-substitution",
+      "lean_fragment": "PowerSeries.derivative (R := ℚ) A =\n      (A.subst (PowerSeries.X * PowerSeries.derivative (R := ℚ) A)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m\\ge 0$, put $a(m)=m!\\,[x^m]A(x)$.",
+      "id": "factorial-normalized-coefficient",
+      "lean_fragment": "((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) A = (a : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that for every such $A$ and every integer $n\\ge 0$, the value $a(2n)$ is an integer and",
+      "id": "universal-even-index-integrality",
+      "lean_fragment": "∀ A : PowerSeries ℚ, hannaA232686IsSeries A →\n    ∀ n : ℕ, ∃ a : ℤ,\n      ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) A = (a : ℚ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(2n)\\equiv 2^n\\pmod{2^{n+1}}.",
+      "id": "integer-residue",
+      "lean_fragment": "(2 : ℤ) ^ (n + 1) ∣ (a - (2 : ℤ) ^ n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-35a4c6c7b03afbbd2f8cfd27ac28e5f68d08f356",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the normalized rational series equation and records one integer witness at each even index together with its specified residue.",
+      "credit": "Paul D. Hanna is credited for the conjecture in OEIS A232686. The fixed TrureTuring result establishes integrality and the first two congruences in COMMENTS.",
+      "motivation": "The conjecture specifies the exact power of two dividing each even-indexed exponential coefficient, with exponent $n$ at index $2n$.",
+      "statement": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be a formal power series satisfying\n$$\nA(0)=1,\\qquad A'(x)=\\bigl(A(xA'(x))\\bigr)^2.\n$$\nFor $m\\ge 0$, put $a(m)=m!\\,[x^m]A(x)$. Hanna conjectured that for every such $A$ and every integer $n\\ge 0$, the value $a(2n)$ is an integer and\n$$\na(2n)\\equiv 2^n\\pmod{2^{n+1}}.\n$$",
+      "title": "Hanna’s even-index congruence conjecture for OEIS A232686"
+    },
+    "zh": {
+      "contribution": "Lean 目标写出有理形式幂级数的正规化方程，并逐个偶数下标要求相应系数有整数见证且满足原文同余。",
+      "credit": "猜想归于 OEIS A232686 的 Paul D. Hanna。固定版本的 TrureTuring 定理给出整性及 COMMENTS 栏前两条同余。",
+      "motivation": "猜想给出偶数下标项的精确二进赋值，下标 $2n$ 处恰有 $n$ 个因子 $2$。",
+      "statement": "设形式幂级数 $A(x)\\in\\mathbb{Q}[[x]]$ 满足\n$$\nA(0)=1,\\qquad A'(x)=\\bigl(A(xA'(x))\\bigr)^2.\n$$\n对 $m\\ge 0$，令 $a(m)=m!\\,[x^m]A(x)$。Hanna 猜想，对每个这样的 $A$ 和每个整数 $n\\ge 0$，$a(2n)$ 都是整数，且\n$$\na(2n)\\equiv 2^n\\pmod{2^{n+1}}.\n$$",
+      "title": "Hanna 关于 OEIS A232686 偶数下标项的同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-104832-2ED5-hanna-a232686-even-index-congruence",
+  "review_scope": {
+    "boundary_cases": "The n = 0 case uses 0! = 1 and A(0) = 1, giving residue one modulo two.",
+    "correspondence": {
+      "conclusion": "At every natural n the factorial-normalized coefficient at degree 2n is represented by an integer a, and 2^(n+1) divides a minus 2^n.",
+      "correspondence": "hannaA232686IsSeries encodes normalization and the formal equation. wishpool_target_prop quantifies over these series and natural n, then requires the coefficient equality and integer divisibility for one witness.",
+      "definitions": "The defining equation uses formal differentiation and substitution over Q[[x]]. The integer coefficient at degree 2n represents (2n)! times the ordinary rational coefficient.",
+      "hypotheses": "A is a rational formal power series with constant coefficient one satisfying the displayed equation. The inner series has zero constant coefficient by the factor X.",
+      "reviewer": "site-review-buNVy0fc54amaXUwaY9jKtSCyp0v5mesXL5BH7FCHT8",
+      "scope": "The target is the fifth assertion of Paul D. Hanna's OEIS A232686 entry. The earlier zero-residue assertions are separately recorded and the third is the k = 3 case of the fourth.",
+      "source_statement": "OEIS A232686 COMMENTS assertion 5 reads “a(2*n) == 2^n (mod 2^(n+1)) for n>=0.” The NAME, OFFSET and first EXAMPLE fix the generating series and index convention."
+    },
+    "dependencies": "The frozen Target imports Mathlib modules for formal derivatives, substitution and factorial. The cited TrureTuring result is contextual evidence for earlier congruences.",
+    "domains": "A ranges over rational formal series, the index n ranges over the naturals, and the residue statement is integer divisibility.",
+    "nonvacuity": "Once A(0) is one, the degree-r right side depends on coefficients only through degree r. Dividing that coefficient by r + 1 gives the next coefficient over Q and produces a normalized formal solution.",
+    "preparer": "site-publication-35a4c6c7b03afbbd2f8cfd27ac28e5f68d08f356",
+    "reviewer": "site-review-buNVy0fc54amaXUwaY9jKtSCyp0v5mesXL5BH7FCHT8",
+    "source_sha256": "75a2a9318b5166ea1e4b056efcfacc62da2e9ef7328fa130b76cccdafa302b19",
+    "target_digest": "c94daadf192a91c689f570588585c4607fa921036ff81349cac1aa54191fca19"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A232686, COMMENTS (%C), fifth assertion under “CONJECTURES”: “a(2*n) == 2^n (mod 2^(n+1)) for n>=0.” NAME (%N) gives the defining equation. The first E.g.f. in EXAMPLE (%e) gives the constant term 1, and OFFSET (%O) starts at 0.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the even-index congruence. TrureTuring’s related theorem establishes all-index integrality and the two low-modulus zero-residue congruences for the same series.",
+    "revision": "35a4c6c7b03afbbd2f8cfd27ac28e5f68d08f356",
+    "sha256": "75a2a9318b5166ea1e4b056efcfacc62da2e9ef7328fa130b76cccdafa302b19"
+  },
+  "source_digest": "75a2a9318b5166ea1e4b056efcfacc62da2e9ef7328fa130b76cccdafa302b19",
+  "sources": {
+    "README.md": {
+      "sha256": "75a2a9318b5166ea1e4b056efcfacc62da2e9ef7328fa130b76cccdafa302b19"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Derivative\nimport Mathlib.RingTheory.PowerSeries.Substitution\nimport Mathlib.Data.Nat.Factorial.Basic\n\n/-- The normalized formal series equation in OEIS A232686. -/\ndef hannaA232686IsSeries (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 1 ∧\n    PowerSeries.derivative (R := ℚ) A =\n      (A.subst (PowerSeries.X * PowerSeries.derivative (R := ℚ) A)) ^ 2\n\n/-- Hanna's congruence for every even index, including zero. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℚ, hannaA232686IsSeries A →\n    ∀ n : ℕ, ∃ a : ℤ,\n      ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) A = (a : ℚ) ∧\n        (2 : ℤ) ^ (n + 1) ∣ (a - (2 : ℤ) ^ n)\n",
+    "state": "preparing",
+    "target_digest": "c94daadf192a91c689f570588585c4607fa921036ff81349cac1aa54191fca19"
+  },
+  "target_id": "proposition"
+}

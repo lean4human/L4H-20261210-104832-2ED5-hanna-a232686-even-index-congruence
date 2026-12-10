@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The degree-zero coefficient is one. The source OFFSET begins at index zero and the target retains it.",
+      "clause": "normalized-rational-series",
+      "conclusion": "Normalization selects the admissible series in the antecedent of the even-index assertion.",
+      "definitions": "PowerSeries over the rationals represents Q[[x]], and constantCoeff extracts the degree-zero coefficient.",
+      "dependencies": "The formal power series structure and rational coefficient field are supplied by the imported Mathlib modules.",
+      "hypotheses": "The first conjunct of hannaA232686IsSeries fixes the constant coefficient to one, as in the first OEIS expansion.",
+      "nonvacuity": "The source exhibits the normalized expansion. The degree recursion in the equation extends it over the rationals.",
+      "quantifiers": "The lead-in binds a rational formal series and 'for every such A' makes this universal in the target.",
+      "scope_and_credit": "OEIS A232686 NAME and the first EXAMPLE give the sequence and its normalization under Paul D. Hanna's credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the substituted expression has constant coefficient A(0), so the equation forces A'(0) to be one.",
+      "clause": "formal-derivative-and-substitution",
+      "conclusion": "The second conjunct is precisely the NAME equation and supplies the other antecedent of wishpool_target_prop.",
+      "definitions": "The equation uses the formal derivative of A and substitutes X times that derivative into A before squaring the result.",
+      "dependencies": "Mathlib's derivative and substitution imports give the formal operations used in the frozen equation.",
+      "hypotheses": "The factor X gives the inner series zero constant coefficient. The frozen assumptions explicitly justify formal substitution.",
+      "nonvacuity": "With constant coefficient fixed, the degree-r right side uses A only through degree r. The left side determines the next coefficient over Q.",
+      "quantifiers": "For each admissible A, the derivative equation is an identity in rational formal power series, coefficientwise in every degree.",
+      "scope_and_credit": "The governing equation is from Hanna's NAME field and is illustrated again in EXAMPLE. It is common to all five assertions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 the factorial is one, so the normalized constant coefficient gives a(0) = 1.",
+      "clause": "factorial-normalized-coefficient",
+      "conclusion": "The literal rational equality ties the integer witness to the specific even-index coefficient of A.",
+      "definitions": "Multiplying the ordinary power series coefficient by the factorial of its degree recovers the exponential coefficient.",
+      "dependencies": "PowerSeries.coeff and Nat.factorial implement the coefficient conversion, and the cast embeds integers in the rationals.",
+      "hypotheses": "The coefficient and the factorial are combined in the rational field before comparing with the cast of the integer witness.",
+      "nonvacuity": "Coefficient extraction and factorial are defined at every natural degree, including degree zero.",
+      "quantifiers": "The prose defines the coefficient at every nonnegative m and the Lean target instantiates the definition at m = 2n.",
+      "scope_and_credit": "The source's first exponential expansion and PARI routine give the factorial convention. The target uses it at even indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural n ranges from zero without a threshold. At zero, the witness is the integer one.",
+      "clause": "universal-even-index-integrality",
+      "conclusion": "At each even degree the target requires an integer of the specified rational value that also meets the stated divisibility.",
+      "definitions": "The integer witness denotes a(2n). Injectivity of the rational cast pins it down to the given coefficient.",
+      "dependencies": "The target uses the natural index domain and the integer-to-rational cast. The proof obligation does not import a TrureTuring theorem.",
+      "hypotheses": "Only the rational formal series conditions are antecedents. The integrality needed for the congruence is part of the conclusion.",
+      "nonvacuity": "The normalized equation admits a rational formal solution by the degree recursion, and n = 0 is in the quantified domain.",
+      "quantifiers": "The target quantifies over A first, assumes the normalized equation, then takes every natural n and an integer witness for it.",
+      "scope_and_credit": "OEIS COMMENTS assertion 5 ranges over all nonnegative n. The frozen target registers even-index integrality and that assertion together.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the frozen conclusion reads 2 divides 1 minus 1, which is the source's a(0) congruence modulo two.",
+      "clause": "integer-residue",
+      "conclusion": "The divisibility is of a minus 2^n, with exponent n + 1 on the divisor and a nonzero residue modulo that divisor.",
+      "definitions": "Congruence modulo 2^(n+1) in the integers means that 2^(n+1) divides the difference between a(2n) and 2^n.",
+      "dependencies": "The integer power and divisibility relations encode the source congruence directly using the Mathlib arithmetic types.",
+      "hypotheses": "The coefficient equality fixes the integer a used in the congruence. The integer modulus is positive for every natural n.",
+      "nonvacuity": "The equality forces a specific a, so the existential cannot be satisfied by freely choosing a convenient residue.",
+      "quantifiers": "The divisor and residue depend on the same natural n that determines degree 2n in the preceding equality.",
+      "scope_and_credit": "This is Hanna's fifth COMMENTS assertion. The fixed TrureTuring result covers integrality and the two smaller zero-residue tails.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2de3c56eb95cf054afaa83a5689e0d31ad5b37d2b9fc1cadd55b5a90968016ad",
+  "repository": "lean4human/L4H-20261210-104832-2ED5-hanna-a232686-even-index-congruence",
+  "reviewer_operation": "site-review-buNVy0fc54amaXUwaY9jKtSCyp0v5mesXL5BH7FCHT8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the entire frozen statement and assumptions against the archived OEIS NAME, OFFSET, first EXAMPLE and all five COMMENTS assertions. The five audited clauses account for the rational domain and normalization, formal derivative and well-defined substitution, factorial convention, universal even index with an integer witness, and precise residue and modulus. COMMENTS assertion 5 includes zero. The first two assertions are separately settled, the third specializes the fourth, and the EXAMPLE paragraph about residue sums supplies a conditional definition and sample values.",
+  "source_digest": "75a2a9318b5166ea1e4b056efcfacc62da2e9ef7328fa130b76cccdafa302b19",
+  "target_id": "proposition"
+}
